@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %} Task Management Website {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Task Management</h1>
+        <img src="{% static 'images/logo1.webp'%}" alt="logo" id="logo">
+
+        <nav>
+            <a href="/home1">Home1</a>
+            <a href="/about1">About1</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+
+
+        {% endblock %}
+    </main>
+    <br>
+
+    <footer>
+        This is footer
+    </footer>
+</body>
+
+</html>

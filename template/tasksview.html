@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %} Add Product {% endblock %}
+
+{% block content %}
+
+<h1>Task List</h1>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Sl No </th>
+            <th>Task Title </th>
+            <th>Description </th>
+            <th>is_completed </th>
+            <th>created_at</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in taskModelClass %}
+        <tr>
+            <td> {{task.id}}</td>
+            <td> {{task.title}}</td>
+            <td> {{task.description}}</td>
+
+            <td>
+                {% if task.is_completed %}
+                <b style="color: green;">Completed</b>
+
+                {% else %}
+                <b style="color: orange;">Pending</b>
+                |
+                {% endif %}
+            </td>
+
+            <td> {{task.created_at}}</td>
+
+            <td><a href="{% url 'deleteTask' task.id%}">Close Task</a> </td>
+
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>
+{% endblock %}
